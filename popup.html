@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="pulse-indicator"></span>
+        <h1 class="logo-text">O'Reilly <span>Copier</span></h1>
+      </div>
+      <div class="version">v1.0</div>
+    </header>
+
+    <main class="app-content">
+      <!-- Active state -->
+      <div id="state-active" class="state-panel">
+        <div class="book-card">
+          <div class="book-info">
+            <span class="info-label">Current Chapter</span>
+            <div id="chapter-title" class="chapter-title-text">Detecting chapter...</div>
+          </div>
+        </div>
+
+        <div class="action-section">
+          <button id="btn-copy" class="btn-primary">Copy Chapter (HTML + Base64)</button>
+          
+          <div id="progress-container" class="progress-container-hidden">
+            <div class="progress-header">
+              <span id="progress-status">Preparing...</span>
+              <span id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+          
+          <div id="status-message" class="status-msg-hidden">Preparing content...</div>
+        </div>
+      </div>
+
+      <!-- Inactive state -->
+      <div id="state-inactive" class="state-panel hidden">
+        <div class="warning-card">
+          <div class="warning-icon">📋</div>
+          <h3>No O'Reilly Book Page</h3>
+          <p>Please navigate to a book reading chapter on <strong>learning.oreilly.com</strong> and click this extension.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Cleaned format, copies text, code & offline images directly.</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

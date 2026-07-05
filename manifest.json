@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "O'Reilly Clipboard Copier",
+  "version": "1.0",
+  "description": "Copies O'Reilly book chapters to clipboard with text, formatting, and offline base64 images.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://learning.oreilly.com/*",
+    "https://*.oreilly.com/*",
+    "https://*.oreillystatic.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://learning.oreilly.com/library/view/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
